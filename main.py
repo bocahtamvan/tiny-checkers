@@ -97,7 +97,7 @@ def f(B,W,K,s,D,a,b,p,q,y):
    if F==1 and z>=b:return z
    if F==2 and z<=a:return z
   t=e[3]
- n=o(m,B,W,K,s,p,t);a0=a;h=-100001;u=n[0]
+ n=o(m,B,W,K,s,p,t)if len(m)>1 else m;a0=a;h=-100001;u=n[0]
  for v in n:
   B2,W2,K2=d(B,W,K,s,v)
   z=-f(B2,W2,K2,1-s,D-1,-b,-a,p+1,0 if v[1]else q+1,y)
@@ -130,10 +130,10 @@ def r(B,W,K,s,q,y):
   if z[0][0]<=-99800:break
  return b
 def P(p,b):
- q=u.Request(E+p,data=j.dumps(b).encode(),headers={"content-type":"application/json"})
+ q=u.Request(E+p,data=j.dumps(b).encode())
  try:
   with u.urlopen(q) as r:return j.load(r)
- except u.HTTPError as e:raise SystemExit(e.code)
+ except Exception as e:raise SystemExit(e)
 def n(s):
  f=s.split();B=W=K=0
  for i,c in enumerate(f[0]):
